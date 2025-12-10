@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realtime Notification System | CSC583 Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>Realtime Notification System</h1>
+            </div>
+            <p class="subtitle">CSC583 Architecture Demo — Event-Driven Design</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+            
+            <!-- Left Panel: Notification Form -->
+            <section class="panel form-panel">
+                <div class="panel-header">
+                    <h2>📤 Send Notification</h2>
+                    <span class="badge badge-orchestrator">Orchestrator</span>
+                </div>
+                
+                <form id="notifyForm" class="notification-form">
+                    <div class="form-group">
+                        <label for="channel">Channel</label>
+                        <select id="channel" name="channel" required>
+                            <option value="email">📧 Email</option>
+                            <option value="sms">💬 SMS</option>
+                            <option value="inapp">🔔 In-App</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sender">Sender (optional)</label>
+                        <input type="text" id="sender" name="sender" placeholder="e.g., System, Admin, User123">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="3" placeholder="Enter your notification message..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-send">
+                        <span class="btn-icon">🚀</span>
+                        Send Notification
+                    </button>
+                </form>
+                
+                <!-- Architecture Explainer -->
+                <div class="architecture-note">
+                    <h4>🏗️ How It Works</h4>
+                    <p>When you click "Send", the <strong>Notification Orchestrator</strong> writes to Firestore. All connected clients receive updates via <strong>realtime listeners</strong> — no polling needed!</p>
+                </div>
+            </section>
+            
+            <!-- Right Panel: Live Feed -->
+            <section class="panel feed-panel">
+                <div class="panel-header">
+                    <h2>📡 Live Feed</h2>
+                    <span class="badge badge-listener">Realtime Listener</span>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-channel="all">All</button>
+                    <button class="filter-btn" data-channel="email">📧 Email</button>
+                    <button class="filter-btn" data-channel="sms">💬 SMS</button>
+                    <button class="filter-btn" data-channel="inapp">🔔 In-App</button>
+                </div>
+                
+                <!-- Notification Feed -->
+                <div id="feed" class="notification-feed">
+                    <!-- Notifications will be dynamically inserted here -->
+                    <div class="feed-empty" id="feedEmpty">
+                        <span class="empty-icon">📭</span>
+                        <p>No notifications yet.</p>
+                        <p class="empty-hint">Send one using the form!</p>
+                    </div>
+                </div>
+                
+                <!-- Connection Status -->
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with Firebase Firestore • CSC583 Architecture Tradeoff Analysis</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK & App Scripts (ES Modules) -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
